@@ -1,0 +1,94 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:avalonia="using:FluentIcons.Avalonia"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Acorn.Installer.Presentation.Avalonia.Themes.FileSystem"
+                    xmlns:views="using:Acorn.Installer.Presentation.Avalonia.Views"
+                    x:DataType="controls:FolderSelectorItem">
+
+    <Design.PreviewWith>
+        <StackPanel Width="400" Spacing="10">
+            <StackPanel Background="{DynamicResource SystemRegionBrush}">
+                <controls:FolderSelectorItem BorderThickness="1" BorderBrush="Black" CornerRadius="8" Background="Transparent" 
+                                             FileSystemSelectorType="Directory" AllowMultiplePaths="True" SelectedPaths="A" AllowUserToAddPathOptions="True" 
+                                             RequiredPaths="5"/>
+            </StackPanel>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type controls:FolderSelectorItem}" TargetType="controls:FolderSelectorItem">
+        <ControlTheme.Resources>
+            <LinearGradientBrush x:Key="PathFadeOpacityMask" StartPoint="90%,0%" EndPoint="100%,0%">
+                <GradientStop Offset="0.0" Color="Black" />
+                <GradientStop Offset="0.9" Color="Transparent" />
+            </LinearGradientBrush>
+        </ControlTheme.Resources>
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_RootBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        Padding="2">
+                    <StackPanel Spacing="2">
+                        <ItemsControl x:Name="PART_PathsItemsControl"
+                                      ItemsSource="{TemplateBinding DisplayPaths}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="controls:FolderSelectorItem+PathEntry">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,1">
+                                        <avalonia:SymbolIcon Symbol="{Binding $parent[controls:FolderSelectorItem].SelectorTypeDisplaySymbol}"
+                                                             HorizontalAlignment="Left"
+                                                             Margin="{Binding $parent[controls:FolderSelectorItem].FolderMargin}" />
+
+                                        <TextBox Grid.Column="1"
+                                                 PlaceholderText="No folder selected..."
+                                                 Text="{Binding Path, Mode=TwoWay}"
+                                                 VerticalAlignment="Center"
+                                                 Padding="4,1"
+                                                 ClipToBounds="True"
+                                                 BorderThickness="0"
+                                                 AcceptsTab="False"
+                                                 OpacityMask="{StaticResource PathFadeOpacityMask}" />
+
+                                        <Button Grid.Column="2"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Padding="2"
+                                                Margin="{Binding $parent[controls:FolderSelectorItem].FolderMargin}"
+                                                Background="Transparent"
+                                                Command="{Binding $parent[controls:FolderSelectorItem].SelectPathForEntryCommand}"
+                                                CommandParameter="{Binding .}">
+                                            <avalonia:SymbolIcon Symbol="FolderOpen" />
+                                        </Button>
+
+                                        <Button Grid.Column="3"
+                                                VerticalAlignment="Center"
+                                                Padding="2"
+                                                Background="Transparent"
+                                                IsVisible="{Binding AllowDeletion}"
+                                                Command="{Binding $parent[controls:FolderSelectorItem].RemovePathEntryCommand}"
+                                                CommandParameter="{Binding .}">
+                                            <avalonia:SymbolIcon Symbol="Dismiss" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Button x:Name="PART_AddPathButton"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                CornerRadius="{TemplateBinding AddButtonCornerRadius}"
+                                Padding="2"
+                                Background="Transparent"
+                                IsVisible="{TemplateBinding AllowUserToAddPathOptions}"
+                                Command="{Binding $parent[controls:FolderSelectorItem].AddPathEntryCommand}">
+                            <avalonia:SymbolIcon Symbol="Add" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

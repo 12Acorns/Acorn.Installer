@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Acorn.Installer.Presentation.Avalonia.Themes.BulletedItems">
+    <Design.PreviewWith>
+        <StackPanel Width="400" Spacing="10">
+            <StackPanel Background="{DynamicResource SystemRegionBrush}">
+                <controls:BulletedCollectionItem />
+            </StackPanel>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type controls:BulletedCollectionItem}"
+                  TargetType="controls:BulletedCollectionItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Padding="20,5,5,5" Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="•" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" FontStyle="{TemplateBinding FontStyle}"
+                                   Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" />
+                        <TextBlock Text="{TemplateBinding LabelText}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" FontStyle="{TemplateBinding FontStyle}"
+                                   Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" Margin="5,0,0,0" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
