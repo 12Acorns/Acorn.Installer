@@ -4,17 +4,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Acorn.Installer.Presentation.Avalonia.ViewModels;
 
-internal partial class MainViewModel : ViewModelBase, IBindTo<MainWindow>
+internal partial class MainViewModel(InstallationViewModelBase installationPageLayout) : ViewModelBase, IBindTo<MainWindow>
 {
-    public MainViewModel(ViewModelBase installationPageLayout)
-	{
-        CurrentInstallationPageLayout = installationPageLayout;
-	}
-    public MainViewModel()
-    {
-        CurrentInstallationPageLayout = new SidebarInstallationPageLayoutViewModel();
-    }
-
     [ObservableProperty]
-    public partial ObservableObject CurrentInstallationPageLayout { get; set; }
+    public partial ObservableObject CurrentInstallationPageLayout { get; set; } = installationPageLayout;
 }

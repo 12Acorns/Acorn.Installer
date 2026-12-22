@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 
 namespace Acorn.Installer.Presentation.Avalonia.ViewModels;
 
-internal partial class SidebarInstallationPageLayoutViewModel : ViewModelBase, IBindTo<SidebarInstallationPageLayoutView>
+internal partial class SidebarInstallationPageLayoutViewModel : InstallationViewModelBase, IBindTo<SidebarInstallationPageLayoutView>
 {
     private int _selectedIndex = 0;
 
@@ -73,8 +73,4 @@ internal partial class SidebarInstallationPageLayoutViewModel : ViewModelBase, I
     }
 
     public sealed record InstallPhaseItem(string Label, IBrush Stroke);
-}
-internal partial class InstallationPathOptionsPageViewModel : ViewModelBase, IBindTo<InstallationPathOptionsPageView>
-{
-
 }

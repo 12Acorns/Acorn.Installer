@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Acorn.Installer.Core\Acorn.Installer.Core.csproj" />
+  </ItemGroup>
+
 </Project>
