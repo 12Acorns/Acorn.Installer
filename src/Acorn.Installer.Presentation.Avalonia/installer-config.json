@@ -1,0 +1,10 @@
+{
+  "PathOptionsConfiguration": {
+    "TaggedPaths": [
+      {
+        "Tag": "install-path",
+        "Paths": [ "C:\\Program Files\\MyApp" ]
+      }
+    ]
+  }
+}

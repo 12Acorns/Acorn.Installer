@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Acorns.Installer.Abstractions\Acorns.Installer.Abstractions.csproj" />
     <ProjectReference Include="..\Acorns.Installer.Domain\Acorns.Installer.Domain.csproj" />
   </ItemGroup>
 

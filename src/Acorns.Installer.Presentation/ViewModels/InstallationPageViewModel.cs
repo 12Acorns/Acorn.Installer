@@ -24,7 +24,7 @@ public partial class InstallationPageViewModel : InstallationViewModelBase
     [ObservableProperty]
     public partial string NextPhaseText { get; private set; } = "Next";
     [ObservableProperty]
-    public partial ObservableObject SelectedPhaseMenu { get; private set; }
+    public partial PhasePageBaseViewModel SelectedPhaseMenu { get; private set; }
 
     [RelayCommand]
     private void OnInstallPhaseItemClicked(InstallPhaseViewModel? clickedItem)

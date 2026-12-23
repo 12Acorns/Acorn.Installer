@@ -1,4 +1,4 @@
-﻿using Acorns.Installer.Domain;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Acorns.Installer.Domain.Configurations;
 
