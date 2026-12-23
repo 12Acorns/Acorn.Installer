@@ -1,20 +1,19 @@
-﻿using Acorn.Installer.Presentation.Avalonia.Bindings.Views;
-using Acorn.Installer.Presentation.Avalonia.Views;
-using Avalonia.Media;
+﻿using Acorn.Installer.Core.Domain;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 
-namespace Acorn.Installer.Presentation.Avalonia.ViewModels;
+namespace Acorn.Installer.Avalonia.ViewModels;
 
-internal partial class SidebarInstallationPageLayoutViewModel : InstallationViewModelBase, IBindTo<SidebarInstallationPageLayoutView>
+internal partial class SidebarInstallationPageLayoutViewModel : InstallationViewModelBase
 {
     private int _selectedIndex = 0;
 
-    public SidebarInstallationPageLayoutViewModel()
+    public SidebarInstallationPageLayoutViewModel(InstallPhases installPhases)
     {
-        InstallationPhases = [new("Path Options", Brushes.White), new("Installation Type", Brushes.Gray)];
+        InstallationPhases = new(installPhases.Phases.Select((phase, index) => new InstallPhaseItem(phase.Label, index == 0)));
         SelectedPhaseMenu = new InstallationPathOptionsPageViewModel();
     }
 
@@ -59,18 +58,14 @@ internal partial class SidebarInstallationPageLayoutViewModel : InstallationView
 
         for(int i = 0; i < InstallationPhases.Count; i++)
         {
-            if(i <= index)
-            {
-                InstallationPhases[i] = InstallationPhases[i] with {
-                    Stroke = Brushes.White
-                };
-                continue;
-            }
-            InstallationPhases[i] = InstallationPhases[i] with {
-                Stroke = Brushes.Gray
-            };
+            InstallationPhases[i].IsReached = i <= index;
         }
     }
 
-    public sealed record InstallPhaseItem(string Label, IBrush Stroke);
+}
+internal sealed partial class InstallPhaseItem(string label, bool isReached) : ObservableObject
+{
+    public string Label { get; } = label;
+    [ObservableProperty]
+    public partial bool IsReached { get; set; } = isReached;
 }

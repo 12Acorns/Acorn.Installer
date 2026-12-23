@@ -1,8 +1,12 @@
-﻿using Acorn.Installer.Core.Domain;
+﻿using Acorn.Installer.Core.Domain.Configurations;
 
 namespace Acorns.Installer.Abstractions;
 
 public interface ISettingsConfigurator
 {
-    public void Apply(InstallerSettingsConfig);
+    /// <summary>
+    /// Apply changes to a copied <see cref="InstallerSettingsConfig"/>
+    /// </summary>
+    /// <param name="config">A copy of the <see cref="InstallerSettingsConfig"/></param>
+    public void Apply(InstallerSettingsConfig config);
 }

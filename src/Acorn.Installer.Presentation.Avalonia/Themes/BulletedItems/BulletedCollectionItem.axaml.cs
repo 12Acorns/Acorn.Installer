@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.Primitives;
 
-namespace Acorn.Installer.Presentation.Avalonia.Themes.BulletedItems;
+namespace Acorn.Installer.Avalonia.Themes.BulletedItems;
 
 internal sealed class BulletedCollectionItem : TemplatedControl
 {

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>Acorn.Installer.Presentation.Avalonia</RootNamespace>
+    <RootNamespace>Acorn.Installer.Avalonia</RootNamespace>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>

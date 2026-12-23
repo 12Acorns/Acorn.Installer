@@ -11,11 +11,6 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Installer Home">
-
-    <Design.DataContext>
-        <vm:MainViewModel />
-    </Design.DataContext>
-
     <Grid>
         <ContentControl Content="{Binding CurrentInstallationPageLayout}" />
     </Grid>

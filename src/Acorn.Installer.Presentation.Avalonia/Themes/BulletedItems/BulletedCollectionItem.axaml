@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Acorn.Installer.Presentation.Avalonia.Themes.BulletedItems">
+                    xmlns:controls="using:Acorn.Installer.Avalonia.Themes.BulletedItems">
     <Design.PreviewWith>
         <StackPanel Width="400" Spacing="10">
             <StackPanel Background="{DynamicResource SystemRegionBrush}">

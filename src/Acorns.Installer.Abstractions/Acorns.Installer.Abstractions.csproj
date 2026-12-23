@@ -10,4 +10,8 @@
     <ProjectReference Include="..\Acorn.Installer.Core\Acorn.Installer.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Settings\" />
+  </ItemGroup>
+
 </Project>

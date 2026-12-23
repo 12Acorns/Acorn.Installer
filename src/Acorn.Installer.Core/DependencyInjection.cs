@@ -1,4 +1,4 @@
-﻿using Acorn.Installer.Core.Domain;
+﻿using Acorn.Installer.Core.Domain.Configurations;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Acorn.Installer.Core;

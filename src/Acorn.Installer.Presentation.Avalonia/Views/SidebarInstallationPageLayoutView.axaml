@@ -1,16 +1,13 @@
 <ContentPage xmlns="https://github.com/avaloniaui"
-             xmlns:bulleteditems="using:Acorn.Installer.Presentation.Avalonia.Themes.BulletedItems"
+             xmlns:bulleteditems="using:Acorn.Installer.Avalonia.Themes.BulletedItems"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Acorn.Installer.Presentation.Avalonia.ViewModels"
+             xmlns:vm="using:Acorn.Installer.Avalonia.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:SidebarInstallationPageLayoutViewModel"
-             x:Class="Acorn.Installer.Presentation.Avalonia.Views.SidebarInstallationPageLayoutView"
+             x:Class="Acorn.Installer.Avalonia.Views.SidebarInstallationPageLayoutView"
              x:Name="SidebarRootView">
-    <Design.DataContext>
-        <vm:SidebarInstallationPageLayoutViewModel />
-    </Design.DataContext>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -25,8 +22,12 @@
                                 CommandParameter="{Binding}">
                             <StackPanel Orientation="Horizontal">
                                 <Canvas Width="2" Height="30" ClipToBounds="True">
-                                    <Line StartPoint="0,0" EndPoint="0,30"
-                                            Stroke="{Binding Stroke}" StrokeThickness="2" />
+                                    <Line Classes.reached="{Binding IsReached}" StartPoint="0,0" EndPoint="0,30" StrokeThickness="2">
+                                        <Line.Styles>
+                                            <Style Selector="Line"><Setter Property="Stroke" Value="Gray" /></Style>
+                                            <Style Selector="Line.reached"><Setter Property="Stroke" Value="White" /></Style>
+                                        </Line.Styles>
+                                    </Line>
                                 </Canvas>
                                 <bulleteditems:BulletedCollectionItem LabelText="{Binding Label}" FontSize="15" Foreground="White" />
                             </StackPanel>

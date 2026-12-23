@@ -1,12 +1,12 @@
 <ContentPage xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:filesystem="using:Acorn.Installer.Presentation.Avalonia.Themes.FileSystem"
+             xmlns:filesystem="using:Acorn.Installer.Avalonia.Themes.FileSystem"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewmodels="using:Acorn.Installer.Presentation.Avalonia.ViewModels"
+             xmlns:viewmodels="using:Acorn.Installer.Avalonia.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="viewmodels:InstallationPathOptionsPageViewModel"
-             x:Class="Acorn.Installer.Presentation.Avalonia.Views.InstallationPathOptionsPageView">
+             x:Class="Acorn.Installer.Avalonia.Views.InstallationPathOptionsPageView">
     <ListBox>
         
     </ListBox>

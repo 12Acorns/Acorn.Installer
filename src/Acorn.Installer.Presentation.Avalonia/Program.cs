@@ -2,7 +2,7 @@
 using Serilog;
 using System;
 
-namespace Acorn.Installer.Presentation.Avalonia;
+namespace Acorn.Installer.Avalonia;
 
 sealed class Program
 {

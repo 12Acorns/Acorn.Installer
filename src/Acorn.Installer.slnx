@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Acorn.Installer.Core/Acorn.Installer.Core.csproj" Id="3679171f-60be-448f-82b6-53ab357558ca" />
-  <Project Path="Acorn.Installer.Presentation.Avalonia/Acorn.Installer.Presentation.Avalonia.csproj" Id="4cb5235b-5392-417c-93b2-431de2f56f59" />
+  <Project Path="Acorn.Installer.Presentation.Avalonia/Acorn.Installer.Avalonia.csproj" Id="4cb5235b-5392-417c-93b2-431de2f56f59" />
   <Project Path="Acorns.Installer.Abstractions/Acorns.Installer.Abstractions.csproj" Id="a4c8675b-bc35-4bbd-9732-55fb5d4931c0" />
+  <Project Path="Acorns.Installer.GitHub/Acorns.Installer.GitHub.csproj" Id="f1ca720e-5c6d-4584-8a0a-674f05e76506" />
 </Solution>

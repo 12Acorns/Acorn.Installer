@@ -1,10 +1,10 @@
-using Avalonia;
+using Acorn.Installer.Avalonia.Bindings.Views;
+using Acorn.Installer.Avalonia.ViewModels;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
-namespace Acorn.Installer.Presentation.Avalonia.Views;
+namespace Acorn.Installer.Avalonia.Views;
 
-public partial class InstallationPathOptionsPageView : ContentPage
+public partial class InstallationPathOptionsPageView : ContentPage, IViewFor<InstallationPathOptionsPageViewModel>
 {
     public InstallationPathOptionsPageView()
     {
