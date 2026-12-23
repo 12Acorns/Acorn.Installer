@@ -1,4 +1,4 @@
-﻿using Acorns.Installer.Abstractions;
+﻿using Acorns.Installer.Abstractions.Settings;
 using Acorns.Installer.Domain.Configurations;
 
 namespace Acorn.Installer.Core.Settings;
@@ -7,13 +7,13 @@ public sealed class PathOptionsSettingsConfigurator : ISettingsConfigurator
 {
     public string InstallationDirectory { get; set; } = "";
 
-    public void Apply(InstallerSettingsConfig config)
+    public void Apply(InstallationSettingsConfig config)
     {
         if(InstallationDirectory is null)
         {
             throw new NullReferenceException();
         }
-        var installTaggedPath = config.PathOptionsConfiguration.TaggedPaths.Single(x => x.Tag.Equals("install-paths".AsSpan(), StringComparison.Ordinal));
+        var installTaggedPath = config.PathOptions.TaggedPaths.Single(x => x.Tag.Equals("install-paths".AsSpan(), StringComparison.Ordinal));
         if(installTaggedPath.Paths.Count != 1)
         {
             throw new Exception();

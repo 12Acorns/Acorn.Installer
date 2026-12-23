@@ -1,10 +1,14 @@
 {
-  "PathOptionsConfiguration": {
+  "SchemaVersion": "0.1.0.0",
+  "DefaultPathOptions": {
     "TaggedPaths": [
       {
         "Tag": "install-path",
-        "Paths": [ "C:\\Program Files\\MyApp" ]
+        "Paths": [ "C:\\Program Files\\{my-app}" ]
       }
     ]
-  }
+  },
+  "Sources": [
+
+  ]
 }

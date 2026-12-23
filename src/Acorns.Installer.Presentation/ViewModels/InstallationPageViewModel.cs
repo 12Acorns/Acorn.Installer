@@ -1,4 +1,4 @@
-﻿using Acorns.Installer.Domain;
+﻿using Acorns.Installer.Domain.Installation;
 using Acorns.Installer.Presentation.ViewModels.Phases;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;

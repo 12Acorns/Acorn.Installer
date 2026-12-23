@@ -1,6 +1,6 @@
-﻿using Acorns.Installer.Abstractions;
-using Acorns.Installer.Domain;
+﻿using Acorns.Installer.Abstractions.Settings;
 using Acorns.Installer.Domain.Configurations;
+using Acorns.Installer.Domain.Installation;
 
 namespace Acorn.Installer.Core.Settings;
 
@@ -8,7 +8,7 @@ public sealed class InstallationTypeSettingsConfigurator : ISettingsConfigurator
 {
     public InstallationType InstallationType { get; set; }
 
-    public void Apply(InstallerSettingsConfig config)
+    public void Apply(InstallationSettingsConfig config)
     {
         config.InstallationType = InstallationType;
     }

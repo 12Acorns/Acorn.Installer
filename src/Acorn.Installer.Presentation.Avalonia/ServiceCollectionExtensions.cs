@@ -1,5 +1,5 @@
 ﻿using Acorn.Installer.Core;
-using Acorns.Installer.Domain;
+using Acorns.Installer.Domain.Installation;
 using Acorns.Installer.Presentation.ViewModels;
 using Acorns.Installer.Presentation.ViewModels.Phases;
 using Microsoft.Extensions.DependencyInjection;

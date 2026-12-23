@@ -1,4 +1,4 @@
-﻿namespace Acorns.Installer.Domain;
+﻿namespace Acorns.Installer.Domain.Installation;
 
 public sealed class InstallPhases
 {

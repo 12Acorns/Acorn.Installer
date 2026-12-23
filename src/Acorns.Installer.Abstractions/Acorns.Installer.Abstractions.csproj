@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Settings\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Acorns.Installer.Domain\Acorns.Installer.Domain.csproj" />
   </ItemGroup>
 

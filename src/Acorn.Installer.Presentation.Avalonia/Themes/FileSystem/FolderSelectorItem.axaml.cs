@@ -1,4 +1,4 @@
-using Acorns.Installer.Domain;
+using Acorns.Installer.Domain.Installation;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
