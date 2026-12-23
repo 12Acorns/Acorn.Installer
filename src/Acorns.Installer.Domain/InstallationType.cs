@@ -1,4 +1,4 @@
-﻿namespace Acorn.Installer.Core.Domain;
+﻿namespace Acorns.Installer.Domain;
 
 public enum InstallationType
 {

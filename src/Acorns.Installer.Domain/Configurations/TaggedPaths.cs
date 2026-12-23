@@ -1,3 +1,3 @@
-﻿namespace Acorn.Installer.Core.Domain.Configurations;
+﻿namespace Acorns.Installer.Domain.Configurations;
 
 public sealed record TaggedPaths(string Tag, List<string> Paths);

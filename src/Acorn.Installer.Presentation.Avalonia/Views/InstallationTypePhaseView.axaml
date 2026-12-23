@@ -1,0 +1,13 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:Acorn.Installer.Avalonia.Views"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:phases="using:Acorns.Installer.Presentation.ViewModels.Phases"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="phases:InstallationTypePhaseViewModel"
+             x:Class="Acorn.Installer.Avalonia.Views.InstallationTypePhaseView">
+    <ListBox>
+        <TextBlock Text="Installation Type Phase" />
+    </ListBox>
+</ContentPage>

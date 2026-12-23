@@ -1,6 +1,6 @@
 ﻿using Avalonia.Controls;
 
-namespace Acorn.Installer.Presentation.Avalonia.Views;
+namespace Acorn.Installer.Avalonia.Views;
 
 public partial class MainWindow : Window
 {

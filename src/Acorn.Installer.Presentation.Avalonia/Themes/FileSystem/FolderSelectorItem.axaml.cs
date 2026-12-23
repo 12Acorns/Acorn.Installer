@@ -1,4 +1,4 @@
-using Acorn.Installer.Core.Domain;
+using Acorns.Installer.Domain;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -13,7 +13,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Acorn.Installer.Presentation.Avalonia.Themes.FileSystem;
+namespace Acorn.Installer.Avalonia.Themes.FileSystem;
 
 [PseudoClasses(UseMultiplePathsPseudoClassLabel)]
 [TemplatePart(Name = RootBorderPartName, IsRequired = true, Type = typeof(Border))]
@@ -350,13 +350,13 @@ internal sealed partial class FolderSelectorItem : TemplatedControl
 }
 internal readonly union FileEntitySelectionResult(IReadOnlyList<IStorageFolder>, IReadOnlyList<IStorageFile>, FileSystemSelectionError)
 {
-    public static implicit operator FileEntitySelectionResult(string message) => message;
-    public static implicit operator FileEntitySelectionResult(Exception exception) => exception;
+    public static implicit operator FileEntitySelectionResult(string message) => new(message);
+    public static implicit operator FileEntitySelectionResult(Exception exception) => new(exception);
 }
 internal closed record FileSystemSelectionError
 {
-    public static implicit operator FileSystemSelectionError(string message) => message;
-    public static implicit operator FileSystemSelectionError(Exception exception) => exception;
+    public static implicit operator FileSystemSelectionError(string message) => new FileSystemSelectionMessageError(message);
+    public static implicit operator FileSystemSelectionError(Exception exception) => new FileSystemSelectionExceptionError(exception);
 }
 internal sealed record FileSystemSelectionMessageError(string Message) : FileSystemSelectionError
 {

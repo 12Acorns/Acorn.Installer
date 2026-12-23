@@ -3,11 +3,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:filesystem="using:Acorn.Installer.Avalonia.Themes.FileSystem"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewmodels="using:Acorn.Installer.Avalonia.ViewModels"
+             xmlns:phases="using:Acorns.Installer.Presentation.ViewModels.Phases"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="viewmodels:InstallationPathOptionsPageViewModel"
-             x:Class="Acorn.Installer.Avalonia.Views.InstallationPathOptionsPageView">
+             x:DataType="phases:PathOptionsPhaseViewModel"
+             x:Class="Acorn.Installer.Avalonia.Views.PathOptionsPhaseView">
     <ListBox>
-        
+        <TextBlock Text="Install Path Options" />
     </ListBox>
 </ContentPage>

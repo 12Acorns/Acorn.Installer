@@ -1,4 +1,4 @@
-﻿namespace Acorn.Installer.Core.Domain.Configurations;
+﻿namespace Acorns.Installer.Domain.Configurations;
 
 public sealed class PathOptionsConfiguration
 {

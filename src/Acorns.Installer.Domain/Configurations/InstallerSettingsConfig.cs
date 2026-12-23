@@ -1,4 +1,6 @@
-﻿namespace Acorn.Installer.Core.Domain.Configurations;
+﻿using Acorns.Installer.Domain;
+
+namespace Acorns.Installer.Domain.Configurations;
 
 public sealed class InstallerSettingsConfig
 {

@@ -1,14 +1,10 @@
 ﻿using Acorn.Installer.Avalonia.Bindings.Views;
-using Acorn.Installer.Avalonia.ViewModels;
-using Acorn.Installer.Core;
-using Acorn.Installer.Core.Domain;
-using Acorn.Installer.Presentation.Avalonia.ViewModels;
-using Acorn.Installer.Presentation.Avalonia.Views;
+using Acorn.Installer.Avalonia.Views;
+using Acorns.Installer.Presentation.ViewModels;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
-using Serilog;
 
 namespace Acorn.Installer.Avalonia;
 
@@ -38,20 +34,5 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
-    }
-}
-public static class ServiceCollectionExtensions
-{
-    extension(IServiceCollection collection)
-    {
-        public IServiceCollection AddCommonServices()
-        {
-            collection.AddLogging(loggingBuilder => loggingBuilder.AddSerilog(dispose: true));
-            collection.AddCoreInstaller();
-            collection.AddTransient(provider => InstallPhases.Default);
-            collection.AddTransient<MainViewModel>();
-            collection.AddTransient<InstallationViewModelBase, SidebarInstallationPageLayoutViewModel>();
-            return collection;
-        }
     }
 }

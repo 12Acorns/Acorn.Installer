@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Acorn.Installer.Avalonia.ViewModels"
+             xmlns:vm="using:Acorns.Installer.Presentation.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="vm:SidebarInstallationPageLayoutViewModel"
+             x:DataType="vm:InstallationPageViewModel"
              x:Class="Acorn.Installer.Avalonia.Views.SidebarInstallationPageLayoutView"
              x:Name="SidebarRootView">
     <Grid>
@@ -14,11 +14,11 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Border Background="MediumPurple" BorderBrush="Black" BorderThickness="0,0,1,0">
-            <ItemsControl ItemsSource="{Binding InstallationPhases}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5,20,20,0">
+            <ItemsControl ItemsSource="{Binding Phases}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5,20,20,0">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="0"
-                                Command="{Binding #SidebarRootView.((vm:SidebarInstallationPageLayoutViewModel)DataContext).InstallPhaseItemClickedCommand}"
+                                Command="{Binding #SidebarRootView.((vm:InstallationPageViewModel)DataContext).InstallPhaseItemClickedCommand}"
                                 CommandParameter="{Binding}">
                             <StackPanel Orientation="Horizontal">
                                 <Canvas Width="2" Height="30" ClipToBounds="True">
@@ -29,7 +29,7 @@
                                         </Line.Styles>
                                     </Line>
                                 </Canvas>
-                                <bulleteditems:BulletedCollectionItem LabelText="{Binding Label}" FontSize="15" Foreground="White" />
+                                <bulleteditems:BulletedCollectionItem LabelText="{Binding Phase.Label}" FontSize="15" Foreground="White" />
                             </StackPanel>
                         </Button>
                     </DataTemplate>
@@ -44,9 +44,9 @@
             <ContentPresenter Content="{Binding SelectedPhaseMenu}" Padding="2" />
             <UniformGrid Grid.Row="1" Rows="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0">
                 <Button Content="Back" MinWidth="60" Height="20" Margin="5,0,5,0" Padding="10,0,10,0" FontSize="11" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" 
-                        Command="{Binding #SidebarRootView.((vm:SidebarInstallationPageLayoutViewModel)DataContext).BackPhaseClickedCommand}"/>
+                        Command="{Binding #SidebarRootView.((vm:InstallationPageViewModel)DataContext).BackPhaseClickedCommand}"/>
                 <Button Content="{Binding NextPhaseText}" Height="20" Margin="5,0,5,0" Padding="10,0,10,0" FontSize="11" HorizontalAlignment="Stretch" 
-                        Command="{Binding #SidebarRootView.((vm:SidebarInstallationPageLayoutViewModel)DataContext).NextPhaseClickedCommand}"/>
+                        Command="{Binding #SidebarRootView.((vm:InstallationPageViewModel)DataContext).NextPhaseClickedCommand}"/>
             </UniformGrid>
         </Grid>
     </Grid>
