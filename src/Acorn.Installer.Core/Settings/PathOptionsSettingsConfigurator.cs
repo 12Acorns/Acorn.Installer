@@ -13,7 +13,7 @@ public sealed class PathOptionsSettingsConfigurator : ISettingsConfigurator
         {
             throw new NullReferenceException();
         }
-        var installTaggedPath = config.PathOptions.TaggedPaths.Single(x => x.Tag.Equals("install-paths".AsSpan(), StringComparison.Ordinal));
+        var installTaggedPath = config.PathOptions.TaggedPaths.Single(x => x.Tag.Equals("install-path".AsSpan(), StringComparison.Ordinal));
         if(installTaggedPath.Paths.Count != 1)
         {
             throw new Exception();
