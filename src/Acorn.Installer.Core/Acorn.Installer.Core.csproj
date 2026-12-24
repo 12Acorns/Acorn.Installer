@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Acorns.Installer.Abstractions\Acorns.Installer.Abstractions.csproj" />
     <ProjectReference Include="..\Acorns.Installer.Domain\Acorns.Installer.Domain.csproj" />
   </ItemGroup>

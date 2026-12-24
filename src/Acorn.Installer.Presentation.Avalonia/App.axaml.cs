@@ -23,24 +23,12 @@ public partial class App : Application
 
     public override async void OnFrameworkInitializationCompleted()
     {
-        var launchConfiguration = new ConfigurationBuilder()
-            .SetBasePath(AppContext.BaseDirectory)
-            .AddJsonFile("installer-config.json", false)
-            .Build();
-
         var serviceCollection = new ServiceCollection();
         serviceCollection.AddCommonServices();
-        serviceCollection.AddOptions<InstallerLaunchSettingsConfig>().Bind(launchConfiguration);
-        serviceCollection.Configure<InstallationSettingsConfig>(config => {
-            config.InstallationType = InstallationType.Install;
-        });
+        
         var provider = serviceCollection.BuildServiceProvider();
 
         await provider.GetRequiredService<IAsyncStartupValidator>().ValidateAsync();
-
-        var installationConfig = provider.GetRequiredService<IOptions<InstallationSettingsConfig>>();
-        var installerLaunchConfig = provider.GetRequiredService<IOptions<InstallerLaunchSettingsConfig>>();
-        installationConfig.Value.PathOptions = installerLaunchConfig.Value.DefaultPathOptions;
 
         DataTemplates.Add(new TaggedViewLocator(provider));
 
